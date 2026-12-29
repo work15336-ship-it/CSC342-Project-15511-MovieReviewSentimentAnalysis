@@ -4,10 +4,10 @@ Imad Ali Shah (15511) · CSC-342(L) · Instructor Muhammad Salman
 Key numbers to know cold: train 17,344, validation 3,717,
 internal test 3,717, official test 25,000;
 vocabulary 20,000; sequence 256; embedding 128; recurrent units 64; dropout 0.3;
-selected model LSTM (validation macro F1 0.8557,
-official test accuracy 85.07%,
-macro F1 0.8507); Simple RNN official accuracy
-81.64%, LSTM 85.07%.
+selected model Bidirectional LSTM (validation macro F1 0.8719,
+official test accuracy 86.00%,
+macro F1 0.8600); Simple RNN official accuracy
+81.64%, LSTM 86.00%.
 
 ## Assignment viva questions
 1. **Problem?** Classify an English movie review as Positive/Negative with a
@@ -23,7 +23,7 @@ macro F1 0.8507); Simple RNN official accuracy
    post-padding with masked zeros. No stopword removal or stemming.
 5. **Why RNN/LSTM?** Reviews are sequences; word order and negation matter.
    Both were trained; the LSTM's gated cell state preserves long-range context.
-6. **Architecture?** Token IDs (256) → Embedding 128 → SimpleRNN/LSTM 64 →
+6. **Architecture?** Token IDs (256) → Embedding 128 → SimpleRNN 64 / Bidirectional LSTM 64x2 + pooling →
    Dropout 0.3 → Dense 64 ReLU → Dense 1 sigmoid. Same everything except the
    recurrent layer, for a fair comparison.
 7. **Activation functions?** tanh in the recurrent state, sigmoid in LSTM gates
@@ -42,8 +42,8 @@ macro F1 0.8507); Simple RNN official accuracy
 13. **Metrics?** Accuracy, precision, recall, F1 (positive class, macro and
     weighted), confusion matrix, loss, training time, parameters, latency.
 14. **Comparison result?** LSTM selected on validation macro F1
-    (0.8557); official test: LSTM
-    85.07% vs Simple RNN
+    (0.8719); official test: Bidirectional LSTM
+    86.00% vs Simple RNN
     81.64% accuracy.
 15. **How does Streamlit predict?** It loads the saved .keras model and
     vocabulary (cached), encodes the review with the same preprocessing, runs

@@ -9,7 +9,7 @@ flowchart TD
     D --> E[256-token padded sequences]
     E --> F[Embedding 128]
     F --> G[Simple RNN 64]
-    F --> H[LSTM 64]
+    F --> H[Bidirectional LSTM 64x2 + pooling]
     G --> I[Dropout 0.3, Dense 64 ReLU, Sigmoid]
     H --> I
     I --> J[Validation macro-F1 selection: LSTM]

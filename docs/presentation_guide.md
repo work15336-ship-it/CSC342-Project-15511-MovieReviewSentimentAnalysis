@@ -14,7 +14,7 @@ Target: 5–7 minutes plus live demo. Keep the deployed app open before you star
 5. **Architectures (60s):** Model Architecture view; identical models except
    Simple RNN vs LSTM; explain gates and vanishing gradients in one breath each.
 6. **Results (60s):** Performance view — validation selection of LSTM,
-   official test accuracy 85.07% vs Simple RNN
+   official test accuracy 86.00% vs Simple RNN
    81.64%; walk the confusion matrix (TN/FP/FN/TP).
 7. **Compare + explain (45s):** Compare Models on one review; word occlusion.
 8. **Close (30s):** GitHub repository, live Streamlit link, limitations
