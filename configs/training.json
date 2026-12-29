@@ -1,1 +1,34 @@
-{"batch_size":128,"dense_units":64,"dropout":0.3,"early_stopping":{"monitor":"val_loss","patience":3,"restore_best_weights":true},"embedding_dim":128,"learning_rate":0.001,"loss":"BinaryCrossentropy","max_epochs":15,"max_tokens":20000,"optimizer":"Adam","recurrent_units":64,"reduce_lr_on_plateau":{"factor":0.5,"min_lr":0.00001,"monitor":"val_loss","patience":2},"seed":42,"selection":"best validation macro F1, validation loss tie-break","sequence_length":256,"split":"70/15/15 stratified on official training pool; official test kept as external benchmark","threshold":0.5}
+{
+  "architectures": {
+    "lstm": "Embedding->SpatialDropout(0.2)->Bidirectional LSTM(64x2)->avg+max pooling->Dropout(0.4)->Dense(64)->sigmoid",
+    "simple_rnn": "Embedding->SimpleRNN(64)->Dropout(0.3)->Dense(64)->sigmoid"
+  },
+  "batch_size": 128,
+  "dense_units": 64,
+  "dropout": 0.3,
+  "early_stopping": {
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best_weights": true
+  },
+  "embedding_dim": 128,
+  "learning_rate": 0.001,
+  "loss": "BinaryCrossentropy",
+  "lstm_dropout": 0.4,
+  "max_epochs": 15,
+  "max_tokens": 20000,
+  "optimizer": "Adam",
+  "recurrent_units": 64,
+  "reduce_lr_on_plateau": {
+    "factor": 0.5,
+    "min_lr": 1e-05,
+    "monitor": "val_loss",
+    "patience": 2
+  },
+  "seed": 42,
+  "selection": "best validation macro F1, validation loss tie-break",
+  "sequence_length": 256,
+  "spatial_dropout": 0.2,
+  "split": "70/15/15 stratified on official training pool; official test kept as external benchmark",
+  "threshold": 0.5
+}
