@@ -1,0 +1,55 @@
+{
+  "project": "Movie Review Sentiment Analysis",
+  "app": "CineSentiment AI",
+  "project_id": "TXT-01",
+  "student": "Imad Ali Shah",
+  "registration": "15511",
+  "selected_model": "lstm",
+  "label_mapping": {
+    "0": "Negative",
+    "1": "Positive"
+  },
+  "threshold": 0.5,
+  "seed": 42,
+  "dataset": {
+    "name": "Stanford IMDb Large Movie Review Dataset v1.0 (aclImdb)",
+    "source_url": "https://ai.stanford.edu/~amaas/data/sentiment/",
+    "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+    "split_counts": {
+      "train": 17344,
+      "validation": 3717,
+      "internal_test": 3717,
+      "official_test": 25000
+    }
+  },
+  "vocabulary_size": 20000,
+  "vocabulary_sha256": "0790f1e378402307a6aae3f0dd6298609cc56a694ae625dcf7caf540309a84d9",
+  "models": {
+    "simple_rnn": {
+      "file": "simple_rnn.keras",
+      "sha256": "db7cc197cd52ccc2aa6532a19dd4ec48c3ced41b3dde4e0abaf4b4ea58e19c5c",
+      "checkpoint_epoch": 3,
+      "parameters": 2576577,
+      "inference_only_no_optimizer_state": true
+    },
+    "lstm": {
+      "file": "lstm.keras",
+      "sha256": "4747257985c87346baaccfaec22f31599c1193ec00dd83cf5316cb5d8861a8d6",
+      "checkpoint_epoch": 2,
+      "parameters": 2613633,
+      "inference_only_no_optimizer_state": true
+    }
+  },
+  "config": {
+    "max_tokens": 20000,
+    "sequence_length": 256,
+    "embedding_dim": 128,
+    "recurrent_units": 64,
+    "dense_units": 64,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 15
+  },
+  "mode": "full"
+}
