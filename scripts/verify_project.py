@@ -61,9 +61,9 @@ def main():
                   f"({result['confidence']:.3f})")
         metrics = json.loads((ROOT / "results/metrics.json").read_text())
         print(f"Selected model: {metrics['selected_model']}")
-    print("\nPending student-account steps (not local failures): publish GitHub "
-          f"repository {config.REPOSITORY_NAME}, deploy on Streamlit Community "
-          "Cloud, paste both live links into README/report, capture screenshots.")
+    print("\nPublished: https://github.com/work15336-ship-it/"
+          f"{config.REPOSITORY_NAME} | Live: "
+          "https://cinesentiment-ai-15511.streamlit.app/ (optional: screenshots).")
     if failures:
         print(f"\nFAILED: {len(failures)} missing item(s)")
         return 1
