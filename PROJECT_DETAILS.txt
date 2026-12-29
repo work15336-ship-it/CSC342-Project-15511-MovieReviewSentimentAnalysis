@@ -1,0 +1,57 @@
+CineSentiment AI - PROJECT DETAILS
+===================================
+Project: TXT-01 Movie Review Sentiment Analysis
+Student: Imad Ali Shah (15511)
+Course: CSC-342(L) Artificial Neural Networks and Deep Learning
+University: City University of Science and Information Technology, Peshawar
+Department/Program: Computer Science / BS Artificial Intelligence
+Instructor: Muhammad Salman
+Presentation: Wednesday, 30 December 2026
+Repository name: CSC342-Project-15511-MovieReviewSentimentAnalysis
+
+DATASET
+Stanford IMDb Large Movie Review Dataset v1.0
+Source: https://ai.stanford.edu/~amaas/data/sentiment/
+Archive SHA-256: c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe
+Original: 50,000 labeled (25,000 train + 25,000 test, balanced); 50,000 unlabeled excluded.
+Prepared: train 17,344, validation 3,717,
+internal test 3,717, official test 25,000
+(70/15/15 stratified, seed 42, after de-duplication and official-test-overlap removal).
+
+MODELS (identical except recurrent layer)
+Vocabulary 20,000 (training only), sequence 256, embedding 128, recurrent 64,
+dropout 0.3, dense 64 ReLU, sigmoid output, Adam lr 0.001, batch 128,
+early stopping + ReduceLROnPlateau. Selected on validation macro F1: LSTM.
+
+MEASURED RESULTS
+Metric   Simple RNN   LSTM  
+ --- --- --- 
+  Validation accuracy   0.8146   0.8558  
+  Validation loss   0.4462   0.3636  
+  Validation macro F1   0.8145   0.8557  
+  Internal test accuracy   0.8289   0.8695  
+  Internal test macro F1   0.8288   0.8694  
+  Official test accuracy   0.8164   0.8507  
+  Official precision (Positive)   0.8106   0.8431  
+  Official recall (Positive)   0.8257   0.8618  
+  Official F1 (Positive)   0.8181   0.8524  
+  Official macro F1   0.8164   0.8507  
+  Training time   107 s   184 s  
+  Parameters   2,576,577   2,613,633  
+  Median inference latency   65.3 ms   69.2 ms
+
+HOW TO RUN
+1. python -m venv .venv  (activate it; Python 3.11/3.12)
+2. python -m pip install -r requirements.txt
+3. streamlit run app.py
+Retrain: python -m scripts.train --mode full --model all
+Tests:   python -m pytest tests/ -v
+Verify:  python -m scripts.verify_project
+
+REMAINING STUDENT-ACCOUNT STEPS
+1. Publish GitHub repository CSC342-Project-15511-MovieReviewSentimentAnalysis
+   (contents uploaded so app.py is at the root).
+2. Deploy on Streamlit Community Cloud (Python 3.12, app.py), test public URL.
+3. Paste GitHub + live URLs into README.md and report Sections 16-17.
+4. Capture app screenshots into screenshots/ and regenerate the report.
+No GitHub/live link or screenshot has been fabricated in this package.

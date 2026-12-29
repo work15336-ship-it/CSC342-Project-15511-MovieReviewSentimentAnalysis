@@ -1,0 +1,11 @@
+tensorflow-cpu==2.16.1
+keras==3.0.5
+streamlit==1.37.1
+numpy>=1.26,<2.0
+pandas==2.2.2
+scikit-learn==1.5.1
+matplotlib==3.9.2
+seaborn==0.13.2
+plotly==5.24.0
+pyarrow==14.0.2
+reportlab==4.2.2

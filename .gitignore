@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dataset/cache/
+models/smoke/
+results/smoke/
+.streamlit/secrets.toml
+.env
+*.log
