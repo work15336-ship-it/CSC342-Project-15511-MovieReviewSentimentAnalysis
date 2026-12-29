@@ -1,5 +1,21 @@
 # Full Test Report — CineSentiment AI (TXT-01)
 
+> **Update (29 December 2026, evening):** After web research on best IMDb
+> recurrent-model practice, Configuration B was upgraded from a unidirectional
+> LSTM to a **Bidirectional LSTM (64x2) with average + max pooling, spatial
+> dropout 0.2 and dropout 0.4**, selected on validation macro F1
+> (0.8719 vs 0.8557 unidirectional). Retrained results: validation 87.19%,
+> internal test 87.71%, official test **86.00%** accuracy / macro F1 0.8600.
+> The UI gained a confidence gauge, score-split donut, ROC/PR curves and a
+> refreshed theme. Re-verified after the upgrade: pytest 9/9, verify_project
+> exit 0, all 6 Streamlit views + analyze/compare/clear via AppTest, sample
+> predictions all correct (positive 0.995, negative 0.008, negated 0.212,
+> mixed 0.004, sarcastic 0.069 P(Positive)). A Keras 3.0.5 save/reload bug
+> with the Bidirectional wrapper was found by tests and fixed by implementing
+> bidirectionality as explicit forward/backward LSTM layers. The detailed
+> 223-check report below describes the pre-upgrade build; its dataset,
+> preprocessing and methodology checks remain valid.
+
 Student: Imad Ali Shah (15511) · CSC-342(L) · Tested: 29 December 2026
 
 ## Summary: 223/223 checks passed, 0 failed

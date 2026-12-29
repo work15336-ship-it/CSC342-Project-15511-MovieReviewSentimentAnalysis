@@ -8,7 +8,7 @@
       "parameters": 2576577,
       "model_file": "simple_rnn.keras",
       "model_file_bytes": 10330447,
-      "training_seconds": 107.49308082399989,
+      "training_seconds": 105.2791400809997,
       "checkpoint_epoch": 3,
       "epochs_run": 6,
       "architecture": [
@@ -49,11 +49,11 @@
           "parameters": 65
         }
       ],
-      "inference_latency_ms_median_single": 65.27262600002359,
+      "inference_latency_ms_median_single": 64.67844550070367,
       "validation": {
         "n": 3717,
         "accuracy": 0.8146354587032553,
-        "loss": 0.4461705881557958,
+        "loss": 0.4461705925871578,
         "precision_positive": 0.8048654244306418,
         "recall_positive": 0.8328869844670594,
         "f1_positive": 0.818636483285075,
@@ -105,7 +105,7 @@
       "internal_test": {
         "n": 3717,
         "accuracy": 0.8288942695722357,
-        "loss": 0.43163512582258695,
+        "loss": 0.4316351346374301,
         "precision_positive": 0.8203125,
         "recall_positive": 0.8440514469453376,
         "f1_positive": 0.8320126782884311,
@@ -167,7 +167,7 @@
             "id": "train/neg/6554_1.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.0026907005812972784,
+            "positive_score": 0.00269069941714406,
             "preview": "I wouldn't give this movie a rating, it's not worthy. I watched it only because I'm a Pfieffer fan. I love her and would watch anything she made. Even in this dud, she didn't disappoint. Every scene with her in it, kept the viewer watching...waiting...for something to happen but nothing ever did. It had some good story"
           },
           {
@@ -181,21 +181,21 @@
             "id": "train/neg/9556_4.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.0029239461291581392,
+            "positive_score": 0.0029239433351904154,
             "preview": "This movie is mostly chase scenes and special effects. It is very weak on plot. Most of the computer talk was just mumbo-jumbo. I watched this because I was a big fan of the original War Games movie which was based mostly on computer fact and real computer terminology. This movie had none of that. Most of the computer "
           },
           {
             "id": "train/neg/9691_2.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.0030652142595499754,
+            "positive_score": 0.0030652128625661135,
             "preview": "This is shallow hedonism and/or social commentary wrapped in a tragic tale about a jealous young woman's scheme to drive apart her father and his fianc\u00e9e. Is it incest or just a view through the eyes of a daughter with an Electra complex? Who cares? All of the characters, except for Anne (Deborah Kerr) are vacuous and "
           },
           {
             "id": "train/neg/9077_1.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.003097349079325795,
+            "positive_score": 0.003097350476309657,
             "preview": "If you enjoy films like American Pie, Road Trip & Van Wilder; avoid this cinematic refuse at all costs. It is an unamusing, mean-spirited, insipid waste of resources that should never have been discussed aloud; much less actually recorded and sold to unsuspecting consumers. Easily the worst film I have seen in the past"
           },
           {
@@ -216,7 +216,7 @@
             "id": "train/neg/6153_1.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.003847458865493536,
+            "positive_score": 0.0038474607281386852,
             "preview": "So let me start off by saying that I saw this movie as part of a bargain. I was really bored one fine 1997 day and so I biked over to the movie rental store. I asked the clerk what the worst movie he had in stock was. Without hesitation he walked me over to \"Lucky Stiff.\" He told me that he'd waive the $1 rental fee (h"
           },
           {
@@ -230,7 +230,7 @@
             "id": "train/neg/5563_1.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.003909817431122065,
+            "positive_score": 0.003909819293767214,
             "preview": "Dolph Lundgren broods and scowls his way through this incoherent mystery/thriller that's not nearly as cool as the box would have you believe. He is actually quite good here, but the story is a mess of B-movie cliches (detectives, revenge, tycoons, hookers, S&M) that looks like it was made up as they went along. The fi"
           },
           {
@@ -288,7 +288,7 @@
             "id": "train/pos/5756_8.txt",
             "true": "Positive",
             "predicted": "Negative",
-            "positive_score": 0.01462910883128643,
+            "positive_score": 0.014629116281867027,
             "preview": "Anarchy and lawlessness reign supreme in the podunk hick hamlet of Elk Hills. The town elders deputize tough, cagey Vietnam veteran Aaron (a wonderfully robust and engaging performance by Kris Kristofferson) and several of his fellow vet buddies to clean up the place. The plan goes sour when Aaron and his cruel cronies"
           },
           {
@@ -302,14 +302,14 @@
             "id": "train/pos/6588_9.txt",
             "true": "Positive",
             "predicted": "Negative",
-            "positive_score": 0.015350126661360264,
+            "positive_score": 0.01535013411194086,
             "preview": "After viewing several episodes of this series, I have come to the conclusion that television producers are completely devoid of any form of originality. Here is an old science fiction standby, ingeniously wrapped in the form of a truly original concept - and still they can only -almost - make it work.<br /><br />The di"
           },
           {
             "id": "train/pos/10228_8.txt",
             "true": "Positive",
             "predicted": "Negative",
-            "positive_score": 0.016316376626491547,
+            "positive_score": 0.01631636917591095,
             "preview": "Being a giant monster fan, me seeing \"Yeti\" was an absolute must, especially after hearing so much about it. Thanks to the good 'ol bootleg market I was able to find a copy pretty easily, and was happily surprised upon watching that this flick was actually, dare I say, decent.<br /><br />Decent for what it is, actually"
           },
           {
@@ -331,7 +331,7 @@
       "official_test": {
         "n": 25000,
         "accuracy": 0.8164,
-        "loss": 0.4423909936881377,
+        "loss": 0.4423909942122155,
         "precision_positive": 0.8106346214263274,
         "recall_positive": 0.82568,
         "f1_positive": 0.8180881420418517,
@@ -382,11 +382,11 @@
       }
     },
     "lstm": {
-      "label": "LSTM",
-      "parameters": 2613633,
+      "label": "Bidirectional LSTM",
+      "parameters": 2675329,
       "model_file": "lstm.keras",
-      "model_file_bytes": 10478581,
-      "training_seconds": 183.94029094400003,
+      "model_file_bytes": 10743405,
+      "training_seconds": 326.600882617,
       "checkpoint_epoch": 2,
       "epochs_run": 5,
       "architecture": [
@@ -403,10 +403,46 @@
           "parameters": 2560000
         },
         {
-          "layer": "lstm",
+          "layer": "spatial_dropout",
+          "type": "SpatialDropout1D",
+          "output_shape": "-",
+          "parameters": 0
+        },
+        {
+          "layer": "lstm_forward",
           "type": "LSTM",
           "output_shape": "-",
           "parameters": 49408
+        },
+        {
+          "layer": "lstm_backward",
+          "type": "LSTM",
+          "output_shape": "-",
+          "parameters": 49408
+        },
+        {
+          "layer": "bidirectional_concat",
+          "type": "Concatenate",
+          "output_shape": "-",
+          "parameters": 0
+        },
+        {
+          "layer": "avg_pool",
+          "type": "GlobalAveragePooling1D",
+          "output_shape": "-",
+          "parameters": 0
+        },
+        {
+          "layer": "max_pool",
+          "type": "GlobalMaxPooling1D",
+          "output_shape": "-",
+          "parameters": 0
+        },
+        {
+          "layer": "concat_pool",
+          "type": "Concatenate",
+          "output_shape": "-",
+          "parameters": 0
         },
         {
           "layer": "dropout",
@@ -418,7 +454,7 @@
           "layer": "dense_hidden",
           "type": "Dense",
           "output_shape": "-",
-          "parameters": 4160
+          "parameters": 16448
         },
         {
           "layer": "sentiment_output",
@@ -427,336 +463,336 @@
           "parameters": 65
         }
       ],
-      "inference_latency_ms_median_single": 69.17318900002556,
+      "inference_latency_ms_median_single": 77.92086249946806,
       "validation": {
         "n": 3717,
-        "accuracy": 0.8557976863061609,
-        "loss": 0.36357615357173856,
-        "precision_positive": 0.8432181536874678,
-        "recall_positive": 0.8757364756293519,
-        "f1_positive": 0.8591697320021019,
-        "macro_precision": 0.8563672320743301,
-        "macro_recall": 0.8557060756525138,
-        "macro_f1": 0.8557149652292759,
-        "weighted_precision": 0.8563070937012937,
-        "weighted_recall": 0.8557976863061609,
-        "weighted_f1": 0.8557307658844112,
+        "accuracy": 0.871939736346516,
+        "loss": 0.3199546976391742,
+        "precision_positive": 0.8616744669786791,
+        "recall_positive": 0.8875200856989823,
+        "f1_positive": 0.8744063324538258,
+        "macro_precision": 0.872308805395694,
+        "macro_recall": 0.8718681509575993,
+        "macro_f1": 0.8718903231972752,
+        "weighted_precision": 0.8722601683892133,
+        "weighted_recall": 0.871939736346516,
+        "weighted_f1": 0.871901830369016,
         "per_class": {
           "Negative": {
-            "precision": 0.8695163104611924,
-            "recall": 0.8356756756756757,
-            "f1": 0.8522601984564498,
+            "precision": 0.882943143812709,
+            "recall": 0.8562162162162162,
+            "f1": 0.8693743139407245,
             "support": 1850
           },
           "Positive": {
-            "precision": 0.8432181536874678,
-            "recall": 0.8757364756293519,
-            "f1": 0.8591697320021019,
+            "precision": 0.8616744669786791,
+            "recall": 0.8875200856989823,
+            "f1": 0.8744063324538258,
             "support": 1867
           }
         },
         "confusion_matrix": [
           [
-            1546,
-            304
+            1584,
+            266
           ],
           [
-            232,
-            1635
+            210,
+            1657
           ]
         ],
         "confusion_matrix_row_normalized": [
           [
-            0.8356756756756757,
-            0.1643243243243243
+            0.8562162162162162,
+            0.1437837837837838
           ],
           [
-            0.1242635243706481,
-            0.8757364756293519
+            0.11247991430101767,
+            0.8875200856989823
           ]
         ],
-        "tn": 1546,
-        "fp": 304,
-        "fn": 232,
-        "tp": 1635
+        "tn": 1584,
+        "fp": 266,
+        "fn": 210,
+        "tp": 1657
       },
       "internal_test": {
         "n": 3717,
-        "accuracy": 0.8695184288404627,
-        "loss": 0.33974872285429625,
-        "precision_positive": 0.8535586277521762,
-        "recall_positive": 0.8933547695605574,
-        "f1_positive": 0.8730034040324692,
-        "macro_precision": 0.8703734181844781,
-        "macro_recall": 0.8694218472330069,
-        "macro_f1": 0.8694200975902319,
-        "weighted_precision": 0.870305561887334,
-        "weighted_recall": 0.8695184288404627,
-        "weighted_f1": 0.8694345580682069,
+        "accuracy": 0.8770513855259618,
+        "loss": 0.30945225182942643,
+        "precision_positive": 0.8717678100263853,
+        "recall_positive": 0.8853161843515541,
+        "f1_positive": 0.8784897633608083,
+        "macro_precision": 0.8771572310285604,
+        "macro_recall": 0.8770178976863119,
+        "macro_f1": 0.8770341547541858,
+        "weighted_precision": 0.8771354819526839,
+        "weighted_recall": 0.8770513855259618,
+        "weighted_f1": 0.8770400288809276,
         "per_class": {
           "Negative": {
-            "precision": 0.88718820861678,
-            "recall": 0.8454889249054565,
-            "f1": 0.8658367911479945,
+            "precision": 0.8825466520307355,
+            "recall": 0.8687196110210696,
+            "f1": 0.8755785461475633,
             "support": 1851
           },
           "Positive": {
-            "precision": 0.8535586277521762,
-            "recall": 0.8933547695605574,
-            "f1": 0.8730034040324692,
+            "precision": 0.8717678100263853,
+            "recall": 0.8853161843515541,
+            "f1": 0.8784897633608083,
             "support": 1866
           }
         },
         "confusion_matrix": [
           [
-            1565,
-            286
+            1608,
+            243
           ],
           [
-            199,
-            1667
+            214,
+            1652
           ]
         ],
         "confusion_matrix_row_normalized": [
           [
-            0.8454889249054565,
-            0.15451107509454348
+            0.8687196110210696,
+            0.1312803889789303
           ],
           [
-            0.10664523043944266,
-            0.8933547695605574
+            0.11468381564844587,
+            0.8853161843515541
           ]
         ],
-        "tn": 1565,
-        "fp": 286,
-        "fn": 199,
-        "tp": 1667
+        "tn": 1608,
+        "fp": 243,
+        "fn": 214,
+        "tp": 1652
       },
       "examples_internal_test": {
         "correct": [
           {
+            "id": "train/pos/11952_8.txt",
+            "true": "Positive",
+            "predicted": "Positive",
+            "positive_score": 0.999802827835083,
+            "preview": "Scoop *** out of **** Woody Allen is definitely not my favorite director, but I enjoyed \"Match Point.\" It was an excellent dark romantic thriller that luckily did not star Woody Allen. It did have the beautiful Scarlett Johansson in it.<br /><br />\"Scoop\" is Woody Allen's latest film and though he appears in this one, "
+          },
+          {
+            "id": "train/neg/9620_2.txt",
+            "true": "Negative",
+            "predicted": "Negative",
+            "positive_score": 0.0002444592537358403,
+            "preview": "IT IS A PIECE OF CRAP! not funny at all. during the whole movie nothing ever happens. i almost fell asleep, which in my case happens only if a movie is rally bad. (that is why it didn't get 1 (awful) out of 10 but 2).don't be fooled, like i was, by first review. a waste of money and your time! spend it on other stuff. "
+          },
+          {
+            "id": "train/pos/2515_10.txt",
+            "true": "Positive",
+            "predicted": "Positive",
+            "positive_score": 0.9997395277023315,
+            "preview": "Moon Child, starring Japanese rockers Hyde and Gackt, was a better movie then I expected. In fact, I was very impressed and it immediately became one of my favorite movies.<br /><br />Set in Mallepa, the story follows a group of street orphans, Sho, Sho's brother Shinji, and Toshi who rob and murder to make a living. O"
+          },
+          {
             "id": "train/neg/5249_1.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.0005153644015081227,
+            "positive_score": 0.00030973198590800166,
             "preview": "i am 13 and i hated this film its the worst film on earth i totally wasted my time watching it and was disappointed with it cause on the cover and on the back the film it looks pretty good, but i was wrong its bad. but when i saw delta she was totally different and a bad actress and i really didn't know how old the 2 g"
           },
           {
-            "id": "train/pos/876_7.txt",
+            "id": "train/pos/11398_7.txt",
             "true": "Positive",
             "predicted": "Positive",
-            "positive_score": 0.9993647336959839,
-            "preview": "A super, unusual film from Audiard, Read My Lips is a pulpy, lonely- hearts thriller. It's perfect for the handsomely grizzled charisma of Vincent Cassel and features a marvellously contained performance from Emanuelle Devos. Devos is a recurring feature of Audiard in the same way that KArin Viard pops up for Jean-Pier"
+            "positive_score": 0.9996803402900696,
+            "preview": "I enjoyed this film. It was lighthearted, delightful, and very colorful. You can see that MGM was showing off Technicolor. There are hardly any colors that do not appear in this film. Every scene is packed full. The choreography was great. Gene Kelly is a wonder. He is so talented. The dance numbers in this film are al"
           },
           {
-            "id": "train/neg/3464_1.txt",
+            "id": "train/neg/9017_3.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.0008180247386917472,
-            "preview": "It seems that several of the people who have reviewed this movie only watched it in the first place because it was filmed near where they live. How's that for a ringing endorsement? If this movie was filmed near where I lived I wouldn't be mentioning it in my review. It is horrid! Several reviews state that this film i"
+            "positive_score": 0.00033334968611598015,
+            "preview": "I caught this movie on Sci-Fi before heading into work. If you've any interest in seeing Dean Cain dive and avoid being enveloped in flames at least a dozen times, this movie is for you. If that doesn't peak your interest, well, I'm afraid you'll wish that YOU were the one about to be enveloped in flames, because this "
           },
           {
-            "id": "train/pos/7910_10.txt",
+            "id": "train/pos/4188_8.txt",
             "true": "Positive",
             "predicted": "Positive",
-            "positive_score": 0.9991337656974792,
-            "preview": "When this first came out, my dad brought it home- we were amazed by it- It was so different from anything we had seen before. I was looking for a specific movie last night, and I found 'The Mind's Eye' again. The box is falling apart, and I am surprised that the tape still works! Although it is not 'Finding Nemo' quali"
+            "positive_score": 0.999621570110321,
+            "preview": "Samuel Fuller is an interesting filmmaker, mainly because he had some very inconsistent politics in his films. While \"Shock Corridor\" and \"The Naked Kiss\" represented the hypocrisies and lunacy of America and \"The Big Red One\" was an effective portrait of the horrors of war, \"Merrill's Marauders\" painted war as necessa"
           },
           {
-            "id": "train/pos/4692_10.txt",
+            "id": "train/neg/11833_1.txt",
+            "true": "Negative",
+            "predicted": "Negative",
+            "positive_score": 0.00037929907557554543,
+            "preview": "So don't even think about renting this from the shops, because this is one hell of a bad movie. You'd think that JJ Abrahams had written this movie. Basically, a rat is flushed down the toilet and somehow has to get back out. Fans of the completely terrible \"Shrek\" might enjoy, but \"Wallace & Gromit\" fans will probably"
+          },
+          {
+            "id": "train/pos/4076_10.txt",
             "true": "Positive",
             "predicted": "Positive",
-            "positive_score": 0.9991327524185181,
-            "preview": "Although critically maligned, Johnny Dangerously is one of the funniest movies I've ever seen. It's a movie that should be watched closely; some of the funny bits are done in passing and do not have the usual amount of attention drawn to them. For instance, keep an eye on Michael Keaton's use of the pricing gun at the "
+            "positive_score": 0.9996037483215332,
+            "preview": "By now you've probably heard a bit about the new Disney dub of Miyazaki's classic film, Laputa: Castle In The Sky. During late summer of 1998, Disney released \"Kiki's Delivery Service\" on video which included a preview of the Laputa dub saying it was due out in \"1999\". It's obviously way past that year now, but the dub"
           },
           {
-            "id": "train/neg/11529_1.txt",
-            "true": "Negative",
-            "predicted": "Negative",
-            "positive_score": 0.0008700132602825761,
-            "preview": "Yeah, unfortunately I came across the DVD of this and found that it was incredibly awful.<br /><br />First of all, the characters suck. I mean, come on, if some dork in an orange hat who calls himself 'Orange Sherbert' is the best creative idea these guys could come up for a character, then they should definitely not b"
-          },
-          {
-            "id": "train/neg/6213_1.txt",
-            "true": "Negative",
-            "predicted": "Negative",
-            "positive_score": 0.0009890529327094555,
-            "preview": "This movie made it into one of my top 10 most awful movies. Horrible. <br /><br />There wasn't a continuous minute where there wasn't a fight with one monster or another. There was no chance for any character development, they were too busy running from one sword fight to another. I had no emotional attachment (except "
-          },
-          {
-            "id": "train/neg/6903_1.txt",
-            "true": "Negative",
-            "predicted": "Negative",
-            "positive_score": 0.0009945427300408483,
-            "preview": "Probably New Zealands worst Movie ever made<br /><br />The Jokes They are not funny. Used from other movies & just plain corny The acting Is bad even though there is a great cast<br /><br />The story is Uninteresting & Boring Has more cheese then pizza huts cheese lovers pizza kind of like the acting Has been do 1,000 "
-          },
-          {
-            "id": "train/pos/2798_8.txt",
+            "id": "train/pos/3181_10.txt",
             "true": "Positive",
             "predicted": "Positive",
-            "positive_score": 0.9989862442016602,
-            "preview": "Jess is 18, very smart and wants nothing more than to play football, when she joins a local team she has to lie to her parents again and again, as they would never approve of her chasing her dream, they want her to settle down with a nice Indian boy and learn how to cook.<br /><br />Bend it Like Beckham is a very funny"
+            "positive_score": 0.9995788335800171,
+            "preview": "I had the opportunity to see this film debut at the Appalachian Film Festival, in which it won an award for Best Picture. This film is brilliantly done, with an excellent cast that works well as an ensemble. My favorite performances were from Youssef Kerkour, Justin Lane , and Adam Jones. Also, there are some great eff"
           },
           {
-            "id": "train/neg/10011_3.txt",
-            "true": "Negative",
-            "predicted": "Negative",
-            "positive_score": 0.0010479140328243375,
-            "preview": "This film is about a male escort getting involved in a murder investigation that happened in the circle of powerful men's wives.<br /><br />I thought \"The Walker\" would be thrilling and engaging, but I was so wrong. The pacing is painfully and excruciatingly slow, that even after 40 minutes of the film nothing happens "
+            "id": "train/pos/1857_10.txt",
+            "true": "Positive",
+            "predicted": "Positive",
+            "positive_score": 0.9995729923248291,
+            "preview": "This movie was incredible. I would recommend it to anyone, much better than what I had already anticipated. It was definitely a heart-wrenching spectacular movie. It is an amazing story, with amazing actors and creators. Definitely another great movie with Denzel Washington. (shouldn't surprise anyone) Derek Luke did a"
           },
           {
-            "id": "train/neg/3112_2.txt",
+            "id": "train/neg/7438_1.txt",
             "true": "Negative",
             "predicted": "Negative",
-            "positive_score": 0.00108217797242105,
-            "preview": "Let me start out by saying i will try not to put too many spoilers in this. Normally I enjoy Robin Williams movies, however this gem was not one of them. It was billed as a suspenseful thriller. The night listener was anything but. To be blunt there were 6 people in the theater opening day, 2 walked out, for good reaso"
-          },
-          {
-            "id": "train/neg/8341_1.txt",
-            "true": "Negative",
-            "predicted": "Negative",
-            "positive_score": 0.0010979563230648637,
-            "preview": "I love horror movies. I can even appreciate most cheese (face it, 9 out of 10 horror films these days ARE cheese), but this was just ridiculous. Terrible acting, terrible writing, completely hollow and unbelievable characters (no Meisner actors here!) and a total lack of sufficient body count. I wish I could SALVAGE th"
+            "positive_score": 0.00042729912092909217,
+            "preview": "This movie is an utter waste of time, the plot is awful, the dialogue is awful.<br /><br />The acting is OK, but the actors have absolutely no plot or script to work with. The photography and some of the special effects are OK, too, but again there is nothing interesting in this movie to watch. There is no logical prog"
           }
         ],
         "incorrect": [
           {
-            "id": "train/pos/5205_7.txt",
+            "id": "train/pos/9824_10.txt",
             "true": "Positive",
             "predicted": "Negative",
-            "positive_score": 0.0038295958656817675,
-            "preview": "A bunch of American students and their tutor decide to visit the ugliest part of Ireland in order to study ancient religious practices. Despite being repeatedly warned about the dangers of straying off the beaten path (by the local creepy Irish guy, natch), they do just that, and wind up with their insides on the outsi"
+            "positive_score": 0.0018902509473264217,
+            "preview": "This flick is sterling example of the state of erotic B-movies: bad porn movies without the hardcore sex. The plot in this one isn't so bad as these things go; it involves a female lawyer trying to prove her lover is innocent of killing his wife. The rest of the movie, however, leaves something to be desired. Bad actin"
           },
           {
             "id": "train/pos/2967_9.txt",
             "true": "Positive",
             "predicted": "Negative",
-            "positive_score": 0.004315998870879412,
+            "positive_score": 0.002456223824992776,
             "preview": "Ernest Borgnine was so wasted in this movie.There was no point in putting this great actor in this movie.One of the greatest actors in the world wasted,and for what reason, none what so ever,so america if you want to put classic actors in movies DON'T WASTE THEM"
           },
           {
-            "id": "train/neg/6811_4.txt",
+            "id": "train/neg/11614_3.txt",
             "true": "Negative",
             "predicted": "Positive",
-            "positive_score": 0.99567049741745,
-            "preview": "When I first saw this film in cinema 11 years ago, I loved it. I still think the directing and cinematography are excellent, as is the music. But it's really the script that has over the time started to bother me more and more. I find Emma Thompson's writing self-absorbed and unfaithful to the original book; she has re"
-          },
-          {
-            "id": "train/neg/4998_3.txt",
-            "true": "Negative",
-            "predicted": "Positive",
-            "positive_score": 0.9944130778312683,
-            "preview": "this one of the best celebrity's reality shows a ever saw. we can see the concerts we can see the life of Britney, i love the five episodes. i was always being surprised by Britney and the subjects of the show i think that some people don't watch the show at all we can how a great person she his. she his really funny r"
-          },
-          {
-            "id": "train/pos/6588_9.txt",
-            "true": "Positive",
-            "predicted": "Negative",
-            "positive_score": 0.005841974634677172,
-            "preview": "After viewing several episodes of this series, I have come to the conclusion that television producers are completely devoid of any form of originality. Here is an old science fiction standby, ingeniously wrapped in the form of a truly original concept - and still they can only -almost - make it work.<br /><br />The di"
-          },
-          {
-            "id": "train/pos/5767_8.txt",
-            "true": "Positive",
-            "predicted": "Negative",
-            "positive_score": 0.0058768498711287975,
-            "preview": "So, Todd Sheets once stated that he considers his 1993, shot-on-video Z-epic, Zombie Bloodbath to be his first feature film. Anyone who's ever seen a little beauty called Zombie Rampage knows exactly how untrue that statement is. I mean, what makes this one that much more superior? Well, then again, Zombie Rampage does"
+            "positive_score": 0.9971634149551392,
+            "preview": "The Lady in Cement is a veritable course on social anthropology of the late 60's. The writing, not the acting, is at center stage. Did I say - pure camp! Prepare to be offended if you are female or gay. Broad and dame are standard terms and gay baiting and bashing are represented for what they were in the day (camp- wi"
           },
           {
             "id": "train/neg/2246_4.txt",
             "true": "Negative",
             "predicted": "Positive",
-            "positive_score": 0.9933767318725586,
+            "positive_score": 0.9946892261505127,
             "preview": "I never saw the original 1954 version with Judy Garland, so have no means of comparison. Also, it's been some years, but I found this tale neither gripping nor its romance captivating. The movie tells the story of two lovers whose musical careers are headed in opposite directions. John Norman Howard is a worn out, disi"
           },
           {
-            "id": "train/pos/9824_10.txt",
+            "id": "train/pos/2454_10.txt",
             "true": "Positive",
             "predicted": "Negative",
-            "positive_score": 0.007416249252855778,
-            "preview": "This flick is sterling example of the state of erotic B-movies: bad porn movies without the hardcore sex. The plot in this one isn't so bad as these things go; it involves a female lawyer trying to prove her lover is innocent of killing his wife. The rest of the movie, however, leaves something to be desired. Bad actin"
+            "positive_score": 0.005895471666008234,
+            "preview": "Cinematography--Compared to 'The Wrestler,' a degree of verite and cinematic skill that disarms the viewer, and then hypnotizes as well.<br /><br />Acting--The dialogue is minimal, but the pauses and silence poignant.<br /><br />Story--The conflict in a 'balkanized' Denmark is volatile, as we saw recently jihad murders"
           },
           {
-            "id": "train/pos/8301_7.txt",
-            "true": "Positive",
-            "predicted": "Negative",
-            "positive_score": 0.007527315989136696,
-            "preview": "Gary Busey is the title character, Frank \"Bulletproof\" McBain, your standard-issue reckless maverick cop who's earned his nickname because no matter how many bullets he takes (38 and counting), he never stops going after the bad guys.<br /><br />When a cutting-edge U.S. tank dubbed \"Thunderblast\" is driven across the b"
+            "id": "train/neg/4998_3.txt",
+            "true": "Negative",
+            "predicted": "Positive",
+            "positive_score": 0.9940721392631531,
+            "preview": "this one of the best celebrity's reality shows a ever saw. we can see the concerts we can see the life of Britney, i love the five episodes. i was always being surprised by Britney and the subjects of the show i think that some people don't watch the show at all we can how a great person she his. she his really funny r"
           },
           {
-            "id": "train/pos/10228_8.txt",
+            "id": "train/pos/3050_9.txt",
             "true": "Positive",
             "predicted": "Negative",
-            "positive_score": 0.008298175409436226,
-            "preview": "Being a giant monster fan, me seeing \"Yeti\" was an absolute must, especially after hearing so much about it. Thanks to the good 'ol bootleg market I was able to find a copy pretty easily, and was happily surprised upon watching that this flick was actually, dare I say, decent.<br /><br />Decent for what it is, actually"
-          },
-          {
-            "id": "train/pos/11899_7.txt",
-            "true": "Positive",
-            "predicted": "Negative",
-            "positive_score": 0.009156807325780392,
-            "preview": "Those who have given this production such a low rating probably have never seen the celebrated George Balanchine production live onstage, or are letting their disdain for the star casting of Macaulay Culkin influence their judgement. The Atlanta Ballet was fortunate enough, from the 1960's to the 1980's, to be the firs"
+            "positive_score": 0.006315773818641901,
+            "preview": "This is simply the funniest movie I've seen in a long time. The bad acting, bad script, bad scenery, bad costumes, bad camera work and bad special effects are so stupid that you find yourself reeling with laughter.<br /><br />So it's not gonna win an Oscar but if you've got beer and friends round then you can't go wron"
           },
           {
             "id": "train/neg/88_2.txt",
             "true": "Negative",
             "predicted": "Positive",
-            "positive_score": 0.9903043508529663,
+            "positive_score": 0.9935889840126038,
             "preview": "I very much looked forward to this movie. Its a good family movie; however, if Michael Landon Jr.'s editing team did a better job of editing, the movie would be much better. Too many scenes out of context. I do hope there is another movie from the series, they're all very good. But, if another one is made, I beg them t"
+          },
+          {
+            "id": "train/pos/5635_7.txt",
+            "true": "Positive",
+            "predicted": "Negative",
+            "positive_score": 0.006485908757895231,
+            "preview": "This review owes its existence entirely to a review. We take a weekly TV magazine to see what is coming up, and duly decide what we will watch. Obligingly, there are brief reviews of most of the films scheduled to be shown on the five major terrestrial channels. In addition to the prose, each film is allocated a 1-5 st"
+          },
+          {
+            "id": "train/neg/979_4.txt",
+            "true": "Negative",
+            "predicted": "Positive",
+            "positive_score": 0.9932040572166443,
+            "preview": "Anyone who has a remote interest in science fiction should start at the basics. Everyone says STAR WARS and STAR TREK are the best science fiction films to begin at, which is fine but the truth is THE TERMINATOR and this movie, SOYLENT GREEN, are far better choices than those series. SOYLENT is probably science fiction"
+          },
+          {
+            "id": "train/pos/7782_7.txt",
+            "true": "Positive",
+            "predicted": "Negative",
+            "positive_score": 0.007098477799445391,
+            "preview": "the photography was beautiful but i had difficulty understanding what was happening... was there a lot of symbolism?... the 2 goldfishes - do they mean something in Thai culture? there's not much plot, not much happens and it just meanders along. no real start, no real middle and no real end. rather unsatisfying really"
+          },
+          {
+            "id": "train/neg/3629_1.txt",
+            "true": "Negative",
+            "predicted": "Positive",
+            "positive_score": 0.9923034906387329,
+            "preview": "(various spoilers follow)<br /><br />Gene Kelly. Not Georges Guetary, who is sometimes criticized for being too young and un-French. Not Leslie Caron, who is sometimes criticized for her very green performance. Not even Oscar Levant, who more often than not annoys the dickens out of me.<br /><br />No, it would definite"
           }
         ]
       },
       "official_test": {
         "n": 25000,
-        "accuracy": 0.85072,
-        "loss": 0.37219273554623433,
-        "precision_positive": 0.8430896853967758,
-        "recall_positive": 0.86184,
-        "f1_positive": 0.8523617374792309,
-        "macro_precision": 0.8508935581295776,
-        "macro_recall": 0.85072,
-        "macro_f1": 0.8507015385883332,
-        "weighted_precision": 0.8508935581295775,
-        "weighted_recall": 0.85072,
-        "weighted_f1": 0.8507015385883332,
+        "accuracy": 0.86004,
+        "loss": 0.33966896262860435,
+        "precision_positive": 0.8618637935193375,
+        "recall_positive": 0.85752,
+        "f1_positive": 0.8596864097525765,
+        "macro_precision": 0.8600491458243826,
+        "macro_recall": 0.8600399999999999,
+        "macro_f1": 0.8600391111923718,
+        "weighted_precision": 0.8600491458243825,
+        "weighted_recall": 0.86004,
+        "weighted_f1": 0.8600391111923716,
         "per_class": {
           "Negative": {
-            "precision": 0.8586974308623793,
-            "recall": 0.8396,
-            "f1": 0.8490413396974354,
+            "precision": 0.8582344981294276,
+            "recall": 0.86256,
+            "f1": 0.8603918126321669,
             "support": 12500
           },
           "Positive": {
-            "precision": 0.8430896853967758,
-            "recall": 0.86184,
-            "f1": 0.8523617374792309,
+            "precision": 0.8618637935193375,
+            "recall": 0.85752,
+            "f1": 0.8596864097525765,
             "support": 12500
           }
         },
         "confusion_matrix": [
           [
-            10495,
-            2005
+            10782,
+            1718
           ],
           [
-            1727,
-            10773
+            1781,
+            10719
           ]
         ],
         "confusion_matrix_row_normalized": [
           [
-            0.8396,
-            0.1604
+            0.86256,
+            0.13744
           ],
           [
-            0.13816,
-            0.86184
+            0.14248,
+            0.85752
           ]
         ],
-        "tn": 10495,
-        "fp": 2005,
-        "fn": 1727,
-        "tp": 10773
+        "tn": 10782,
+        "fp": 1718,
+        "fn": 1781,
+        "tp": 10719
       }
     }
   }
