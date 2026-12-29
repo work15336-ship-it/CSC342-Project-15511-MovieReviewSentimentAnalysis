@@ -1,0 +1,13 @@
+/* CineSentiment AI - scoped, light editorial theme */
+.block-container { max-width: 1240px; padding-top: 1.4rem; }
+h1, h2, h3 { color: #0F172A; }
+[data-testid="stMetric"] {
+  background: #F8FAFC; border: 1px solid #E2E8F0;
+  border-radius: 10px; padding: 10px 14px;
+}
+[data-testid="stMetricLabel"] { color: #64748B; }
+.stButton > button { border-radius: 8px; transition: background 180ms ease; }
+.stButton > button:focus-visible, .stTextArea textarea:focus-visible {
+  outline: 3px solid #99F6E4; outline-offset: 1px;
+}
+section[data-testid="stSidebar"] { background: #F8FAFC; border-right: 1px solid #E2E8F0; }
