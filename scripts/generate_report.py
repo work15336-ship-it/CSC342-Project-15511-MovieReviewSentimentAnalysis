@@ -376,19 +376,19 @@ def build():
       "embedding vectors for the entered review.")
 
     H("16. GitHub Repository Link")
-    P(f"Repository name: {config.REPOSITORY_NAME}. The public GitHub URL is added here "
-      "and in README.md immediately after the student publishes the repository from "
-      "their own GitHub account; no link is invented in this report. The repository "
-      "contains app.py at its root, src/, ui/, scripts/, tests/, trained models, "
-      "vocabulary, results, figures, README.md, requirements.txt and this report. The "
-      "raw dataset cache is git-ignored and re-downloaded by the training script.")
+    P("Public repository: https://github.com/work15336-ship-it/"
+      "CSC342-Project-15511-MovieReviewSentimentAnalysis. The repository contains "
+      "app.py at its root, src/, ui/, scripts/, tests/, trained models, vocabulary, "
+      "results, figures, README.md, requirements.txt and this report. The raw dataset "
+      "cache is git-ignored and re-downloaded by the training script.")
 
     H("17. Live Deployment Link")
-    P("The public Streamlit Community Cloud URL is added here and in README.md after "
-      "deployment and public verification (Python 3.12, entry point app.py, dependencies "
-      "from the pinned requirements.txt). A repository alone is not a deployed "
-      "application, so this section is completed only with the tested live link, and "
-      "the app is kept accessible during evaluation.")
+    P("Live Streamlit Community Cloud app: https://cinesentiment-ai-15511.streamlit.app/ "
+      "(Python 3.12, entry point app.py, dependencies from the pinned "
+      "requirements.txt). The deployment was publicly verified on 29 December 2026: "
+      "the classifier loaded with both trained models and the positive sample review "
+      "was predicted Positive with 98.0% confidence. The app is kept accessible "
+      "during evaluation.")
 
     H("18. Conclusion")
     P(f"{config.APP_NAME} demonstrates the complete deep-learning workflow for text: "
