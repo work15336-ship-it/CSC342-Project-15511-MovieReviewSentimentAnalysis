@@ -27,17 +27,15 @@
   "models": {
     "simple_rnn": {
       "file": "simple_rnn.keras",
-      "sha256": "db7cc197cd52ccc2aa6532a19dd4ec48c3ced41b3dde4e0abaf4b4ea58e19c5c",
+      "sha256": "7445ea92ab26dd13fbb14145da7a7eacb05ea19646a064ef7a40ab392503a12a",
       "checkpoint_epoch": 3,
-      "parameters": 2576577,
-      "inference_only_no_optimizer_state": true
+      "parameters": 2576577
     },
     "lstm": {
       "file": "lstm.keras",
-      "sha256": "4747257985c87346baaccfaec22f31599c1193ec00dd83cf5316cb5d8861a8d6",
+      "sha256": "f6d23974154f20c837c61c21148d74bb9bf8976be8cb83292cebb46a6622a60c",
       "checkpoint_epoch": 2,
-      "parameters": 2613633,
-      "inference_only_no_optimizer_state": true
+      "parameters": 2675329
     }
   },
   "config": {
