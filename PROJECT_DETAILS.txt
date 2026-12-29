@@ -48,10 +48,10 @@ Retrain: python -m scripts.train --mode full --model all
 Tests:   python -m pytest tests/ -v
 Verify:  python -m scripts.verify_project
 
-REMAINING STUDENT-ACCOUNT STEPS
-1. Publish GitHub repository CSC342-Project-15511-MovieReviewSentimentAnalysis
-   (contents uploaded so app.py is at the root).
-2. Deploy on Streamlit Community Cloud (Python 3.12, app.py), test public URL.
-3. Paste GitHub + live URLs into README.md and report Sections 16-17.
-4. Capture app screenshots into screenshots/ and regenerate the report.
-No GitHub/live link or screenshot has been fabricated in this package.
+GITHUB AND LIVE DEPLOYMENT (completed and tested 29 December 2026)
+GitHub: https://github.com/work15336-ship-it/CSC342-Project-15511-MovieReviewSentimentAnalysis
+Live app: https://cinesentiment-ai-15511.streamlit.app/
+Deployed on Streamlit Community Cloud with Python 3.12, entry point app.py.
+Public test: positive sample predicted Positive with 98.0% confidence (LSTM).
+Remaining optional step: capture app screenshots into screenshots/ for report
+Section 15. No screenshot has been fabricated in this package.

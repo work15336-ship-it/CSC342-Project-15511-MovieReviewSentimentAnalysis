@@ -152,8 +152,8 @@ selection. Confusion matrices, training curves and per-class metrics are in
 Captured from the running/deployed app into `screenshots/` before submission.
 
 ## Links
-- GitHub repository: `CSC342-Project-15511-MovieReviewSentimentAnalysis` — **add the public URL here after publishing**
-- Live Streamlit app: **add the public URL here after deployment and testing**
+- GitHub repository: https://github.com/work15336-ship-it/CSC342-Project-15511-MovieReviewSentimentAnalysis
+- Live Streamlit app: https://cinesentiment-ai-15511.streamlit.app/
 
 ## Limitations
 Binary polarized labels only (no neutral class); sarcasm and mixed reviews may
