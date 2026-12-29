@@ -44,7 +44,7 @@ def comparison_bar(labels, rnn_values, lstm_values, ylabel, title, path, pct=Fal
     x = np.arange(len(labels)); w = 0.38
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     b1 = ax.bar(x - w / 2, rnn_values, w, label="Simple RNN", color=GREY)
-    b2 = ax.bar(x + w / 2, lstm_values, w, label="LSTM", color=TEAL)
+    b2 = ax.bar(x + w / 2, lstm_values, w, label="Bidirectional LSTM", color=TEAL)
     for bars in (b1, b2):
         for bar in bars:
             v = bar.get_height()
