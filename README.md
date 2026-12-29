@@ -9,11 +9,11 @@
 ## Description
 CineSentiment AI classifies an English movie review as **Positive** or **Negative**
 with recurrent neural networks trained from scratch on the Stanford IMDb Large
-Movie Review Dataset. Two configurations — **Simple RNN** and **LSTM** — are
-trained under identical conditions and compared fairly. The deployment model
-(**LSTM**, selected on validation macro F1 = 0.8557)
-reached **85.07% accuracy** and macro F1
-**0.8507** on the untouched official 25,000-review
+Movie Review Dataset. Two configurations — **Simple RNN** (baseline) and **Bidirectional LSTM**
+(improved) — are trained on identical data and compared fairly. The deployment model
+(**Bidirectional LSTM**, selected on validation macro F1 = 0.8719)
+reached **86.00% accuracy** and macro F1
+**0.8600** on the untouched official 25,000-review
 IMDb test set. No keyword rules, external LLMs or pretrained sentiment models are used.
 
 ## Problem statement
@@ -25,7 +25,7 @@ neutral class because the dataset contains only polarized reviews.
 
 ## Main features
 - Live classifier with sample reviews, TXT upload, model selector, clear button
-- Side-by-side Simple RNN vs LSTM comparison on the same review
+- Side-by-side Simple RNN vs Bidirectional LSTM comparison on the same review
 - Word-occlusion explanation (real model re-runs, not attention weights)
 - Dataset Explorer, NLP Pipeline Explorer (real tokens, IDs, trained embeddings),
   Model Architecture Explorer, Performance & Comparison dashboard, Project Information
@@ -70,8 +70,12 @@ flowchart TD
 ```
 
 ## Model architectures
-Both: token IDs (256) → Embedding (128, mask_zero) → **SimpleRNN/LSTM (64)** →
-Dropout (0.3) → Dense (64, ReLU) → Dense (1, sigmoid). Vocabulary 20,000 learned
+Configuration A: token IDs (256) → Embedding (128, mask_zero) → **SimpleRNN (64)** →
+Dropout (0.3) → Dense (64, ReLU) → Dense (1, sigmoid).
+Configuration B: Embedding → SpatialDropout (0.2) → **Bidirectional LSTM (64 each
+direction)** → average + max pooling → Dropout (0.4) → Dense (64, ReLU) →
+Dense (1, sigmoid). The bidirectional design was validation-selected over a
+unidirectional LSTM (macro F1 0.8719 vs 0.8557) before test evaluation. Vocabulary 20,000 learned
 from the training split only; Adam lr 0.001; binary cross-entropy; batch 128;
 max 15 epochs; early stopping + ReduceLROnPlateau. Prediction rule: Positive
 iff p > 0.5 (ties Negative). P(Negative) = 1 − p.
@@ -127,24 +131,24 @@ streamlit run app.py
 ```
 
 ## Actual results
-| Metric | Simple RNN | LSTM |
+| Metric | Simple RNN | Bidirectional LSTM |
 |---|---|---|
-| Validation accuracy | 0.8146 | 0.8558 |
-| Validation loss | 0.4462 | 0.3636 |
-| Validation macro F1 | 0.8145 | 0.8557 |
-| Internal test accuracy | 0.8289 | 0.8695 |
-| Internal test macro F1 | 0.8288 | 0.8694 |
-| Official test accuracy | 0.8164 | 0.8507 |
-| Official precision (Positive) | 0.8106 | 0.8431 |
-| Official recall (Positive) | 0.8257 | 0.8618 |
-| Official F1 (Positive) | 0.8181 | 0.8524 |
-| Official macro F1 | 0.8164 | 0.8507 |
-| Training time | 107 s | 184 s |
-| Parameters | 2,576,577 | 2,613,633 |
-| Median inference latency | 65.3 ms | 69.2 ms |
+| Validation accuracy | 0.8146 | 0.8719 |
+| Validation loss | 0.4462 | 0.3200 |
+| Validation macro F1 | 0.8145 | 0.8719 |
+| Internal test accuracy | 0.8289 | 0.8771 |
+| Internal test macro F1 | 0.8288 | 0.8770 |
+| Official test accuracy | 0.8164 | 0.8600 |
+| Official precision (Positive) | 0.8106 | 0.8619 |
+| Official recall (Positive) | 0.8257 | 0.8575 |
+| Official F1 (Positive) | 0.8181 | 0.8597 |
+| Official macro F1 | 0.8164 | 0.8600 |
+| Training time | 105 s | 327 s |
+| Parameters | 2,576,577 | 2,675,329 |
+| Median inference latency | 64.7 ms | 77.9 ms |
 
-Deployment model: **LSTM** — best validation macro F1
-(0.8557); test sets were evaluated once, after
+Deployment model: **Bidirectional LSTM** — best validation macro F1
+(0.8719); test sets were evaluated once, after
 selection. Confusion matrices, training curves and per-class metrics are in
 `results/` and in the app's Performance view.
 

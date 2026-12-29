@@ -18,27 +18,29 @@ Prepared: train 17,344, validation 3,717,
 internal test 3,717, official test 25,000
 (70/15/15 stratified, seed 42, after de-duplication and official-test-overlap removal).
 
-MODELS (identical except recurrent layer)
-Vocabulary 20,000 (training only), sequence 256, embedding 128, recurrent 64,
-dropout 0.3, dense 64 ReLU, sigmoid output, Adam lr 0.001, batch 128,
-early stopping + ReduceLROnPlateau. Selected on validation macro F1: LSTM.
+MODELS
+Configuration A: Embedding 128 -> SimpleRNN 64 -> Dropout 0.3 -> Dense 64 ReLU -> sigmoid.
+Configuration B: Embedding 128 -> SpatialDropout 0.2 -> Bidirectional LSTM 64x2 ->
+average + max pooling -> Dropout 0.4 -> Dense 64 ReLU -> sigmoid.
+Vocabulary 20,000 (training only), sequence 256, Adam lr 0.001, batch 128,
+early stopping + ReduceLROnPlateau. Selected on validation macro F1: Bidirectional LSTM
+(0.8719; unidirectional LSTM scored 0.8557 in the validation-only comparison).
 
 MEASURED RESULTS
-Metric   Simple RNN   LSTM  
- --- --- --- 
-  Validation accuracy   0.8146   0.8558  
-  Validation loss   0.4462   0.3636  
-  Validation macro F1   0.8145   0.8557  
-  Internal test accuracy   0.8289   0.8695  
-  Internal test macro F1   0.8288   0.8694  
-  Official test accuracy   0.8164   0.8507  
-  Official precision (Positive)   0.8106   0.8431  
-  Official recall (Positive)   0.8257   0.8618  
-  Official F1 (Positive)   0.8181   0.8524  
-  Official macro F1   0.8164   0.8507  
-  Training time   107 s   184 s  
-  Parameters   2,576,577   2,613,633  
-  Median inference latency   65.3 ms   69.2 ms
+Metric   Simple RNN   Bidirectional LSTM
+  Validation accuracy   0.8146   0.8719
+  Validation loss   0.4462   0.3200
+  Validation macro F1   0.8145   0.8719
+  Internal test accuracy   0.8289   0.8771
+  Internal test macro F1   0.8288   0.8770
+  Official test accuracy   0.8164   0.8600
+  Official precision (Positive)   0.8106   0.8619
+  Official recall (Positive)   0.8257   0.8575
+  Official F1 (Positive)   0.8181   0.8597
+  Official macro F1   0.8164   0.8600
+  Training time   105 s   327 s
+  Parameters   2,576,577   2,675,329
+  Median inference latency   64.7 ms   77.9 ms
 
 HOW TO RUN
 1. python -m venv .venv  (activate it; Python 3.11/3.12)

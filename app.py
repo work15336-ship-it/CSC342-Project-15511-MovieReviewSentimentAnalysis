@@ -84,7 +84,7 @@ for key, default in [("review_text", ""), ("movie_title", ""), ("history", []),
 def selected_kind(choice):
     if choice == "Simple RNN":
         return "simple_rnn"
-    if choice == "LSTM":
+    if choice == "Bidirectional LSTM":
         return "lstm"
     return metrics["selected_model"] if metrics else "lstm"
 
@@ -105,6 +105,29 @@ def show_result(result, title=""):
                 unsafe_allow_html=True)
     st.markdown(score_bar("▼ Negative", result["negative_score"], "#B91C1C"),
                 unsafe_allow_html=True)
+    gauge_col, donut_col = st.columns(2)
+    color = "#15803D" if result["predicted_class"] == "Positive" else "#B91C1C"
+    gauge = go.Figure(go.Indicator(
+        mode="gauge+number", value=result["confidence"] * 100,
+        number={"suffix": "%", "font": {"size": 26}},
+        title={"text": "Confidence", "font": {"size": 13}},
+        gauge={"axis": {"range": [0, 100]}, "bar": {"color": color},
+               "steps": [{"range": [0, 65], "color": "#FEF3C7"},
+                         {"range": [65, 90], "color": "#ECFDF5"},
+                         {"range": [90, 100], "color": "#D1FAE5"}],
+               "threshold": {"line": {"color": "#0F172A", "width": 2},
+                             "value": 65}}))
+    gauge.update_layout(height=210, margin=dict(l=18, r=18, t=42, b=8))
+    gauge_col.plotly_chart(gauge, use_container_width=True)
+    donut = go.Figure(go.Pie(
+        labels=["Positive", "Negative"],
+        values=[result["positive_score"], result["negative_score"]],
+        hole=0.62, marker={"colors": ["#15803D", "#B91C1C"]},
+        textinfo="label+percent", sort=False))
+    donut.update_layout(height=210, margin=dict(l=8, r=8, t=42, b=8),
+                        title={"text": "Score split", "x": 0.5, "font": {"size": 13}},
+                        showlegend=False)
+    donut_col.plotly_chart(donut, use_container_width=True)
     cols = st.columns(4)
     cols[0].metric("Model", result["selected_model"])
     cols[1].metric("Inference time", f"{result['inference_time_ms']:.0f} ms")
@@ -128,6 +151,9 @@ with st.sidebar:
     st.markdown(f"**{config.STUDENT}** · {config.REGISTRATION}")
     st.caption(f"{config.COURSE}\n\nInstructor: {config.INSTRUCTOR}\n\n"
                f"Presentation: {config.PRESENTATION_DATE}")
+    st.markdown("[GitHub repository](https://github.com/work15336-ship-it/"
+                "CSC342-Project-15511-MovieReviewSentimentAnalysis) · "
+                "[Live app](https://cinesentiment-ai-15511.streamlit.app/)")
     if artifacts_ready:
         best = metrics["models"][metrics["selected_model"]]
         st.success(f"Models loaded ✓\n\nSelected: **{best['label']}** "
@@ -185,7 +211,7 @@ if view == "Classifier":
                      placeholder="Paste or type a movie review…")
         words = len(st.session_state["review_text"].split())
         st.caption(f"{len(st.session_state['review_text']):,} characters · {words} words")
-        choice = st.radio("Model", [f"Best model ({best['label']})", "Simple RNN", "LSTM"],
+        choice = st.radio("Model", [f"Best model ({best['label']})", "Simple RNN", "Bidirectional LSTM"],
                           horizontal=True)
         def _clear_workspace():
             # Callback runs before widgets are instantiated, so widget-key
@@ -257,10 +283,29 @@ if view == "Classifier":
             st.info("Enter a review and press **Analyze sentiment**. Scores appear only "
                     "after a real prediction — nothing is pre-filled.")
 
+    with st.expander("How the prediction works"):
+        st.markdown(
+            "1. **Clean** — HTML/entities removed, lowercase, contractions expanded "
+            "so negation survives (*didn't → did not*).\n"
+            "2. **Tokenize & map** — words become IDs from a 20,000-word vocabulary "
+            "learned on the training split only; unseen words become [UNK].\n"
+            "3. **Pad/truncate** — every review becomes exactly 256 token IDs.\n"
+            "4. **Embed** — each ID looks up a learned 128-dimension vector.\n"
+            "5. **Recurrent layer** — the Simple RNN or LSTM reads the sequence and "
+            "summarizes it; dropout regularizes training.\n"
+            "6. **Sigmoid output** — one score p = P(Positive); P(Negative) = 1 − p. "
+            "Positive is predicted when p > 0.50.")
     if st.session_state["history"]:
         st.subheader("Session history (this browser session only)")
         hist = pd.DataFrame(st.session_state["history"])
         st.dataframe(hist, use_container_width=True, hide_index=True)
+        if len(hist) > 1:
+            fig = px.bar(hist, x="time", y="confidence", color="prediction",
+                         color_discrete_map={"Positive": "#15803D", "Negative": "#B91C1C"},
+                         title="Confidence of your predictions this session")
+            fig.update_layout(height=280, margin=dict(l=10, r=10, t=44, b=10),
+                              yaxis_range=[0, 1])
+            st.plotly_chart(fig, use_container_width=True)
         c1, c2 = st.columns(2)
         c1.download_button("Download history CSV", hist.to_csv(index=False),
                            "cinesentiment_history.csv", "text/csv")
@@ -335,7 +380,7 @@ elif view == "NLP Pipeline":
                         value=st.session_state["review_text"] or SAMPLES["Negated example"],
                         key="pipeline_text")
     choice = st.radio("Model for embedding/output stages",
-                      [f"Best model ({best['label']})", "Simple RNN", "LSTM"],
+                      [f"Best model ({best['label']})", "Simple RNN", "Bidirectional LSTM"],
                       horizontal=True, key="pipeline_model")
     if st.button("Inspect pipeline", type="primary"):
         models, vocab, vocab_index = load_models()
@@ -382,12 +427,18 @@ elif view == "NLP Pipeline":
 # ------------------------------------------------------- model architecture
 elif view == "Model Architecture":
     st.subheader("Model Architecture Explorer")
-    kind_label = st.radio("Architecture", ["Simple RNN", "LSTM"], horizontal=True)
+    kind_label = st.radio("Architecture", ["Simple RNN", "Bidirectional LSTM"], horizontal=True)
     kind = "simple_rnn" if kind_label == "Simple RNN" else "lstm"
     entry = metrics["models"][kind]
-    flow = ("Raw review → cleaning/tokenization → token IDs (256) → Embedding (128) → "
-            f"{kind_label} (64) → Dropout (0.3) → Dense ReLU (64) → Sigmoid (1) → "
-            "P(Positive), P(Negative) = 1 − p")
+    if kind == "lstm":
+        flow = ("Raw review → cleaning/tokenization → token IDs (256) → Embedding (128) → "
+                "SpatialDropout (0.2) → Bidirectional LSTM (64 each direction, full "
+                "sequence) → average + max pooling → Dropout (0.4) → Dense ReLU (64) → "
+                "Sigmoid (1) → P(Positive), P(Negative) = 1 − p")
+    else:
+        flow = ("Raw review → cleaning/tokenization → token IDs (256) → Embedding (128) → "
+                "Simple RNN (64) → Dropout (0.3) → Dense ReLU (64) → Sigmoid (1) → "
+                "P(Positive), P(Negative) = 1 − p")
     st.info(flow)
     st.dataframe(architecture_frame(metrics, kind), use_container_width=True,
                  hide_index=True)
@@ -408,7 +459,14 @@ elif view == "Model Architecture":
         st.write("The cell state gives gradients a protected path through long reviews, "
                  "which is why an LSTM usually beats a Simple RNN on text: a plain RNN "
                  "multiplies its hidden state by the same weights at every step, so "
-                 "gradients vanish (or explode) over hundreds of tokens.")
+                 "gradients vanish (or explode) over hundreds of tokens. This model is "
+                 "**bidirectional** — one LSTM reads left-to-right, another right-to-left, "
+                 "so every word is judged with both past and future context (crucial for "
+                 "negation like *not good*). Average + max pooling over all positions "
+                 "then keeps both the overall tone and the single strongest signal, "
+                 "instead of trusting only the final state. This configuration was "
+                 "selected on validation macro F1 (0.872) over a unidirectional LSTM "
+                 "(0.856) before test evaluation.")
     else:
         st.markdown("**Simple RNN (conceptual)** — hₜ = tanh(Wₓxₜ + Wₕhₜ₋₁ + b). One hidden "
                     "state is rewritten at every token, so early context fades in long "
@@ -416,9 +474,10 @@ elif view == "Model Architecture":
                     "must beat under identical conditions.")
     st.markdown("Both models share the same vocabulary, sequence length, embedding size, "
                 "partitions, optimizer (Adam, lr 0.001), loss (binary cross-entropy), "
-                "batch size (128) and seed (42) — only the recurrent layer differs, so "
-                "the comparison is fair. One sigmoid output is enough for two classes: "
-                "p is P(Positive) and 1 − p is P(Negative).")
+                "batch size (128) and seed (42). Configuration A is the Simple RNN "
+                "baseline; Configuration B is the improved Bidirectional LSTM with "
+                "pooling and stronger dropout. One sigmoid output is enough for two "
+                "classes: p is P(Positive) and 1 − p is P(Negative).")
 
 # ------------------------------------------------------------- performance
 elif view == "Performance & Comparison":
@@ -431,7 +490,7 @@ elif view == "Performance & Comparison":
          if c not in ("Model", "Parameters", "Train time (s)", "Latency (ms)")}),
         use_container_width=True, hide_index=True)
     c1, c2 = st.columns(2)
-    kind_label = c1.radio("Model", ["Simple RNN", "LSTM"], horizontal=True,
+    kind_label = c1.radio("Model", ["Simple RNN", "Bidirectional LSTM"], horizontal=True,
                           key="perf_model")
     partition_label = c2.radio("Evaluation partition", list(PARTITIONS.values()),
                                horizontal=True, key="perf_partition")
@@ -487,6 +546,43 @@ elif view == "Performance & Comparison":
         {"Precision": "{:.3f}", "Recall": "{:.3f}", "F1-score": "{:.3f}"}),
         use_container_width=True, hide_index=True)
 
+    pred_path = ROOT / "results" / "predictions.csv"
+    if pred_path.exists():
+        preds = pd.read_csv(pred_path)
+        preds = preds[preds["model"] == kind]
+        if len(preds) > 100:
+            from sklearn.metrics import (average_precision_score, precision_recall_curve,
+                                         roc_auc_score, roc_curve)
+            y_true, y_score = preds["true_label"], preds["positive_score"]
+            fpr, tpr, _ = roc_curve(y_true, y_score)
+            prec, rec, _ = precision_recall_curve(y_true, y_score)
+            roc_auc = roc_auc_score(y_true, y_score)
+            avg_prec = average_precision_score(y_true, y_score)
+            st.markdown("**Ranking quality (internal test, saved predictions)** — "
+                        "threshold-free views of how well the scores separate the classes.")
+            rc1, rc2 = st.columns(2)
+            fig = go.Figure()
+            fig.add_scatter(x=fpr, y=tpr, mode="lines", name=f"ROC (AUC {roc_auc:.3f})",
+                            line={"color": "#0F766E", "width": 3})
+            fig.add_scatter(x=[0, 1], y=[0, 1], mode="lines", name="Chance",
+                            line={"color": "#94A3B8", "dash": "dash"})
+            fig.update_layout(title=f"{kind_label} ROC curve", xaxis_title="False positive rate",
+                              yaxis_title="True positive rate", height=340,
+                              margin=dict(l=10, r=10, t=44, b=10))
+            rc1.plotly_chart(fig, use_container_width=True)
+            fig = go.Figure()
+            fig.add_scatter(x=rec, y=prec, mode="lines",
+                            name=f"PR (AP {avg_prec:.3f})",
+                            line={"color": "#15803D", "width": 3})
+            fig.update_layout(title=f"{kind_label} precision–recall curve",
+                              xaxis_title="Recall", yaxis_title="Precision", height=340,
+                              margin=dict(l=10, r=10, t=44, b=10))
+            rc2.plotly_chart(fig, use_container_width=True)
+            st.caption(f"ROC-AUC {roc_auc:.3f} and average precision {avg_prec:.3f} on "
+                       f"{len(preds):,} internal-test reviews. AUC near 0.5 is chance; "
+                       "higher means positive reviews reliably score above negative ones "
+                       "at every threshold, not just 0.50.")
+
     examples = entry.get("examples_internal_test")
     if examples:
         st.markdown("**Real internal-test examples** (most confident correct and "
@@ -514,8 +610,8 @@ else:
 | Instructor | {config.INSTRUCTOR} |
 | Presentation | {config.PRESENTATION_DATE} |
 | Dataset | [Stanford IMDb Large Movie Review Dataset]({config.DATASET_URL}) |
-| Repository | `{config.REPOSITORY_NAME}` — link added after GitHub publication |
-| Live app | Link added after Streamlit Community Cloud deployment |
+| Repository | [github.com/work15336-ship-it/{config.REPOSITORY_NAME}](https://github.com/work15336-ship-it/{config.REPOSITORY_NAME}) |
+| Live app | [cinesentiment-ai-15511.streamlit.app](https://cinesentiment-ai-15511.streamlit.app/) |
 """)
     st.markdown("**Problem.** Reading thousands of audience reviews by hand is slow. "
                 "CineSentiment AI classifies an English movie review as Positive or "
