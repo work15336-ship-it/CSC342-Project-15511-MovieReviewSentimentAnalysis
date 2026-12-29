@@ -1,0 +1,30 @@
+Dataset: Stanford IMDb Large Movie Review Dataset v1.0 (aclImdb)
+Source: https://ai.stanford.edu/~amaas/data/sentiment/
+Archive: https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz
+Archive SHA-256 (download used for final training):
+c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe
+Reference: Maas et al. (2011), Learning Word Vectors for Sentiment Analysis,
+ACL. https://aclanthology.org/P11-1015/
+
+Contents: 50,000 labeled English movie reviews (25,000 official train +
+25,000 official test; 12,500 positive and 12,500 negative in each) plus
+50,000 unlabeled reviews. Labels: Negative = rating <= 4/10 (class 0),
+Positive = rating >= 7/10 (class 1). Neutral ratings are not included, so
+there is no neutral class. The 50,000 unlabeled reviews are excluded from
+this supervised project.
+
+How this project uses it:
+- Review text is the only model feature. Ratings in filenames, folder
+  names, movie URLs and other metadata are never model inputs.
+- Exact-duplicate normalized reviews are removed from the development pool
+  (conflicting-label duplicates removed entirely), as is any development
+  review whose normalized text appears in the official test set.
+- The remaining official-training pool is split 70% train / 15% validation /
+  15% internal test, stratified by class, seed 42.
+- The official 25,000-review test set is kept untouched and reported
+  separately as an external benchmark. It is not used for vocabulary
+  adaptation, training, checkpointing, model selection or tuning.
+- The raw archive is downloaded once by src/data_loader.py into
+  dataset/cache/ (git-ignored, not committed). A small representative
+  sample for the app's Dataset Explorer is in dataset/sample_reviews.json.
+- Exact prepared counts are recorded in results/dataset_statistics.json.
